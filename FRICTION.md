@@ -47,3 +47,11 @@
 - Effect: The worktree was made by hand with `git worktree add`. The `.worktrees/` folder is not gitignored in this repository.
 - Cause: verified. The local `origin/HEAD` is stale after the default branch changed to `v5`.
 - Status: open. A fix is `git remote set-head origin --auto`. This changes git config, so it needs the owner's permission.
+
+## F-007 — 2026-11-28 — `gh pr create` fails without `--repo`
+
+- Observation: `gh pr create --base v5 --head <branch>` failed with `No commits between v5 and <branch>, Head ref must be a branch`.
+- Evidence: `gh repo set-default --view` printed `No default remote repository has been set`. The same command with `--repo flatrick/flatrick.github.io` made PR #10 and PR #11.
+- Effect: Two failed PR attempts.
+- Cause: inferred. The clone has an `upstream` remote, and `gh` chose `jackyzha0/quartz` as the target repository.
+- Status: open. Workaround: pass `--repo flatrick/flatrick.github.io`, or run `gh repo set-default flatrick/flatrick.github.io`.
